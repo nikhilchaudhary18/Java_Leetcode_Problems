@@ -1,15 +1,14 @@
 class Solution {
-    public int thirdMax(int[] arr) {
-        Arrays.sort(arr);
-        int count =1;
-        int max = arr[arr.length-1];
-        for(int i=arr.length-2;i>=0;i--){
-            if(arr[i]!=arr[i+1]){
-                count++;
-             if(count==3) {
-                max = arr[i];
-             }
-            }
+    public int thirdMax(int[] nums) {
+        int count=1;
+        Arrays.sort(nums);
+        int n = nums.length-1;
+        int max = nums[n];
+        for(int i=n-1;i>=0;i--){
+            if(nums[i]!=nums[i+1]) count++;
+               
+            if(count == 3) return nums[i];
+        
         }
         return max;
     }
