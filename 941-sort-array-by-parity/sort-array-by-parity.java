@@ -1,18 +1,20 @@
 class Solution {
     public int[] sortArrayByParity(int[] arr) {
-        int left = 0;
-        int right = arr.length-1;
-        while(left<right){
-            if(arr[left]%2==0){
-                left++;
+        int low = 0;
+        int high = arr.length-1;
+        while(low<high){
+            if(arr[low]%2==0){
+                low++;
             }
-            else if(arr[right] %2 != 0){
-                right--;
-            }
-            else{
-                int temp = arr[left];
-                arr[left] = arr[right];
-                arr[right] = temp;
+            else if(arr[high]%2!=0){
+                high--;
+            } else{
+
+            int temp = arr[low];
+            arr[low] = arr[high];
+            arr[high] = temp;
+            low++;
+            high--;
             }
         }
         return arr;
