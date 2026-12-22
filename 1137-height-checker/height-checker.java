@@ -1,13 +1,28 @@
 class Solution {
     public int heightChecker(int[] arr) {
-        int sorted [] = arr.clone();
-        Arrays.sort(sorted);
-        int wrongIdx = 0;
+        int expected [] = arr.clone();
+        Arrays.sort(expected);
+        // int sorted[] = new int[arr.length];
+        // for(int i=0;i<arr.length;i++){
+        //     sorted[i] = arr[i];
+        // }
+        // int n = sorted.length;
+        // for(int i=0;i<n-1;i++){
+        //     for(int j=0;j<n-1-i;j++){
+        //         if(sorted[j]>sorted[j+1]){
+        //             int temp = sorted[j];
+        //             sorted[j]= sorted[j+1];
+        //             sorted[j+1] = temp;
+        //         }
+        //     }
+        // }
+        int wrongIndex = 0;
         for(int i=0;i<arr.length;i++){
-            if(arr[i]!=sorted[i]){
-                wrongIdx++;
+            if(arr[i]!=expected[i]){
+                wrongIndex++;
             }
         }
-        return wrongIdx;
+        return wrongIndex;
+       
     }
 }
